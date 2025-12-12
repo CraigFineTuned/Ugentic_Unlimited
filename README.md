@@ -1,78 +1,148 @@
-# UGENTIC: Ubuntu-Driven Agentic Collective Intelligence
+# UGENTIC UNLIMITED
 
-**Multi-agent AI system integrating Ubuntu philosophy with organizational IT support**
+**Multi-Agent IT Support Simulation Platform**
 
-![Status](https://img.shields.io/badge/status-project--closure-blue)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-research-orange)
+![Status](https://img.shields.io/badge/status-Phase%202%20Complete-brightgreen)
+![Phase](https://img.shields.io/badge/next-Phase%203%20Planned-blue)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![Docker](https://img.shields.io/badge/docker-sandbox-orange)
 
 ---
 
-## 🚀 Quick Start
+## About This Project
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/CraigFineTuned/Ugentic_Dissertation.git
-cd Ugentic_Dissertation
+**Ugentic Unlimited** is an ambitious personal project evolving a dissertation research prototype into a comprehensive **organizational simulation platform**. It demonstrates how AI agents can collaborate using **Ubuntu philosophy** ("I am because we are") to solve complex IT support scenarios.
 
-# 2. Run Setup (Creates venv & installs dependencies)
-# Windows:
-python scripts/setup_project.py
-# Linux/Mac:
-python3 scripts/setup_project.py
+### Current State (Phase 2 Complete)
 
-# 3. Start Ollama (in a separate terminal)
-ollama serve
+A fully working multi-agent system with:
+- **5 Specialized AI Agents** - IT Support, Network, Infrastructure, App Support, IT Manager
+- **Secure Docker Sandbox** - Code execution in isolated containers (~535ms)
+- **4-Layer Security Model** - AST validation, Docker isolation, network isolation, resource limits
+- **39 Diagnostic Tools** - Across 5 domains (infrastructure, network, application, support, manager)
+- **ReAct Pattern** - Reasoning + Acting for intelligent investigations
+- **Architect Agent** - Background meta-observer monitoring all workflows
 
-# 4. Activate & Run
-# Windows:
+### Future Vision (Phase 3 Planned)
+
+Transform into a **comprehensive workplace simulation interface**:
+
+- **Interactive Gradio Interface** - Select departments, roles, and specialists
+- **Organizational Hierarchy** - Top-down and bottom-up management structures
+- **Interconnected Staff** - Agents linked as real company employees
+- **Real-Time Simulation** - Watch operations unfold with live analytics
+- **Comprehensive Dashboards** - Visualizations, reports, and animations
+- **Customizable Settings** - Predefined scenarios and custom configurations
+
+---
+
+## Project Progress
+
+```
+Phase 1 (MVP Setup)        [####################] 100% COMPLETE
+Phase 2 (Code Execution)   [####################] 100% COMPLETE
+Phase 3 (Simulation UI)    [--------------------]   0% PLANNED
+Overall                    [#############-------]  67%
+```
+
+---
+
+## Quick Start
+
+```powershell
+# Prerequisites: Python 3.12, Docker Desktop, Ollama
+
+# 1. Clone and setup
+git clone https://github.com/CraigFineTuned/Ugentic_Unlimited.git
+cd Ugentic_Unlimited
+python -m venv .venv
 .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Start Ollama
+ollama serve
+ollama pull llama3.2
+
+# 3. Run the application
 python app.py
 ```
 
-See **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)** for detailed configuration instructions.
+---
+
+## Architecture
+
+```
+                    User Interface (Gradio)
+                            |
+                    Ubuntu Orchestrator
+                            |
+        +-------------------+-------------------+
+        |           |           |           |
+   IT Support   Network   Infrastructure  App Support
+     Agent       Agent        Agent         Agent
+        |           |           |           |
+        +-------------------+-------------------+
+                            |
+                   Docker Sandbox
+                  (Secure Execution)
+                            |
+                    Architect Agent
+                  (Background Observer)
+```
 
 ---
 
-## 📋 Overview
+## Key Features
 
-UGENTIC is a research prototype demonstrating how **Ubuntu philosophy** (collective humanity, "I am because we are") can enhance **multi-agent AI systems** for organizational collaboration.
-
-It features a hierarchical team of 6 autonomous agents that collaborate to solve IT support issues, switching between "Solo" (efficient) and "Ubuntu" (collaborative) modes based on problem complexity.
-
----
-
-## 📁 Repository Structure
-
-| Directory | Purpose |
-|-----------|---------|
-| `src/ugentic` | **Core System Code**. Contains the ReAct engine, agents, and orchestration logic. |
-| `scripts/` | **Tools**. Includes setup helpers, maintenance scripts, and legacy dissertation generators. |
-| `docs/` | **Documentation**. Architecture guides, project tracking, and setup instructions. |
-| `knowledge_base/` | **RAG Data**. Place text files here for the agents to ingest. |
-| `logs/` | **Runtime Data**. Structured JSON logs of all agent investigations. |
+| Feature | Description |
+|---------|-------------|
+| Multi-Agent Collaboration | Agents work together using Ubuntu philosophy |
+| Secure Code Execution | Docker sandbox with 4-layer security |
+| Tool Discovery | Filesystem-based tool search and loading |
+| ReAct Pattern | Reasoning + Acting for investigations |
+| Event-Driven Architecture | EventBus for agent communication |
+| Obsidian Integration | Vault-based knowledge logging |
 
 ---
 
-## 📚 Key Documentation
+## Documentation
 
-*   **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)**: Detailed installation, configuration, and troubleshooting.
-*   **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: System design, agent roles, and the Ubuntu orchestration protocol.
-*   **[docs/AGENTS.md](docs/AGENTS.md)**: Detailed profiles of the 6 agent personas.
-
----
-
-## ⚠️ Note on Legacy Scripts
-
-The `scripts/dissertation/` directory contains python scripts used to generate the specific academic dissertation text. These scripts may contain **hardcoded paths** specific to the original research environment. If you wish to use them, please refer to the "Updating Hardcoded Paths" section in the [Setup Guide](docs/SETUP_GUIDE.md).
-
-**The core system (`app.py`) is fully portable and does not require path modification.**
+| Document | Purpose |
+|----------|---------|
+| [planning/roadmap.md](planning/roadmap.md) | Project timeline and phases |
+| [planning/ARCHITECTURE_V2.md](planning/ARCHITECTURE_V2.md) | System design |
+| [planning/phase-3-unlimited-scale.md](planning/phase-3-unlimited-scale.md) | Phase 3 vision |
 
 ---
 
-## 📄 License & Citation
+## Project Status
 
-**Title:** Ubuntu-Driven Multi-Agent AI Systems for Organisational IT Departments: A Design Science Investigation  
-**Researcher:** Craig Vraagom (402415017)  
-**Institution:** Richfield Graduate Institute of Technology  
-**Date:** November 2025
+**This project is currently paused** after completing Phase 2. Phase 3 represents an ambitious expansion into a full workplace simulation platform. Development will resume when time permits.
+
+### Completed
+- Multi-agent IT support system
+- Secure Docker sandbox execution
+- 39 diagnostic tools across 5 domains
+- Full agent integration with code execution
+- Comprehensive planning documentation
+
+### Planned (Phase 3)
+- Gradio-based simulation interface
+- Department and role selection
+- Organizational hierarchy modeling
+- Real-time dashboards and analytics
+- Live operation visualizations
+
+---
+
+## Background
+
+Originally developed as part of a research dissertation on **Ubuntu-Driven Multi-Agent AI Systems for Organisational IT Departments** at Richfield Graduate Institute of Technology (November 2025).
+
+**Researcher:** Craig Vraagom
+
+---
+
+## License
+
+Research and personal project. See documentation for academic citation requirements.

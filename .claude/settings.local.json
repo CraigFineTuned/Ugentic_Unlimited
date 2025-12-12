@@ -32,7 +32,9 @@
       "Bash(powershell -Command \"gh auth status\")",
       "Bash(where:*)",
       "Bash(git remote set-url:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Ugentic Unlimited v1.0 - Phase 2 Complete\n\nMulti-agent IT support system with Ubuntu philosophy.\n\nFeatures:\n- 5 specialized agents (IT Support, Network, Infrastructure, App Support, IT Manager)\n- Secure Docker sandbox code execution (~535ms)\n- 4-layer security model (CodeValidator, Docker, Network isolation, Resource limits)\n- 39 diagnostic tools across 5 domains\n- ReAct pattern for investigations\n- Architect Agent for workflow monitoring\n\nPhase 1: MVP Setup - COMPLETE\nPhase 2: Code Execution Migration - COMPLETE\nPhase 3: Unlimited Scaling - PLANNED\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []
