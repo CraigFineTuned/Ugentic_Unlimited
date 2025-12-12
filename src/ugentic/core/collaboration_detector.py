@@ -51,18 +51,17 @@ class CollaborationDetector:
         # Summarize investigation
         investigation_summary = self._summarize_investigation(investigation_history)
         
-        prompt = f"""You are analyzing whether multi-agent collaboration is needed.
+        prompt = f"""You are {agent_name}, analyzing whether you need help from other specialists.
 
-Agent: {agent_name}
-Problem: {problem}
+Someone's issue: {problem}
 
-Investigation So Far:
+What you've investigated so far:
 {investigation_summary}
 
 Analyze:
-1. Does this problem span multiple technical domains?
-2. Would other agents' expertise help?
-3. Are there aspects outside {agent_name}'s specialization?
+1. Does their issue span multiple technical domains?
+2. Would other specialists' expertise help them better?
+3. Are there aspects outside your specialization that are affecting them?
 
 Examples of multi-domain issues:
 - Network connectivity AND application performance
@@ -74,7 +73,7 @@ Respond in JSON format:
 {{
     "needs_collaboration": true/false,
     "confidence": 0.0-1.0,
-    "reasoning": "Why collaboration is/isn't needed",
+    "reasoning": "Why collaboration is/isn't needed for their issue",
     "domains_involved": ["domain1", "domain2"],
     "required_agents": ["Agent1", "Agent2"],
     "collaboration_type": "sequential_investigation"

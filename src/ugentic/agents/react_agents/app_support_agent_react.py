@@ -14,7 +14,12 @@ from ...tools import (
     check_app_availability,
     get_app_error_rate,
     check_app_database_performance,
-    check_client_metrics
+    check_client_metrics,
+    # Phase 2: Code Execution Tools
+    search_tools,
+    execute_code,
+    list_tool_domains,
+    validate_code
 )
 
 
@@ -109,6 +114,27 @@ class AppSupportAgentReAct:
         self.tools.register(
             check_client_metrics,
             "Gets metrics from user's client machine. Returns CPU, memory, disk usage on user's computer."
+        )
+
+        # Phase 2: Code Execution Tools
+        self.tools.register(
+            search_tools,
+            "Search for available diagnostic tools by keyword. Use before writing code to discover tools."
+        )
+
+        self.tools.register(
+            execute_code,
+            "Execute Python code in secure Docker sandbox. Import tools from tools/{domain}/{tool}.py and call them."
+        )
+
+        self.tools.register(
+            list_tool_domains,
+            "List all available tool domains (infrastructure, network, application, support, manager)."
+        )
+
+        self.tools.register(
+            validate_code,
+            "Check if Python code is safe to execute without running it. Validates imports and operations."
         )
     
     def investigate(self, problem_report: str, context: Dict = None) -> Dict[str, Any]:

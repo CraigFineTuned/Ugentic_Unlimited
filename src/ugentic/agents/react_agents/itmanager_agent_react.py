@@ -310,26 +310,26 @@ class ITManagerAgentReAct:
         Returns:
             Dictionary with agent, reasoning, and method used
         """
-        delegation_prompt = f"""You are the IT Manager performing strategic triage. This issue is AMBIGUOUS (no clear keyword match).
+        delegation_prompt = f"""You are the IT Manager performing strategic triage. Someone came with this issue (it's AMBIGUOUS - no clear keyword match):
 
-Issue: {user_issue}
+Their issue: {user_issue}
 
-Available Agents:
+Available Specialists:
 {self._format_agents()}
 
-This issue reached LLM analysis because:
+This reached you because:
 - No strong keyword match to any single domain
 - May involve multiple domains or be unusual
 - Requires contextual reasoning to route correctly
 
 Your task:
-1. Analyze the core technical problem (not just keywords)
-2. Consider which agent's expertise is PRIMARY
-3. If truly multi-domain, choose the LEAD investigator
+1. Analyze the core technical problem they're facing (not just keywords)
+2. Consider which specialist's expertise is PRIMARY for their situation
+3. If truly multi-domain, choose the LEAD investigator for them
 
 Guidelines:
-- User account/access → IT Support
-- Application errors/performance → App Support  
+- User account/access issues → IT Support
+- Application errors/performance → App Support
 - Network connectivity/security → Network Support
 - Server/system/infrastructure → Infrastructure
 - Unclear or department-wide → Infrastructure (can orchestrate)
@@ -411,9 +411,9 @@ Respond in JSON format:
         logging.info(f"{'='*60}\n")
 
         # Use LLM for strategic decision-making
-        strategic_prompt = f"""You are the IT Manager making a strategic decision.
+        strategic_prompt = f"""You are the IT Manager making a strategic decision for someone.
 
-Issue requiring management decision:
+Their issue requiring management decision:
 {issue}
 
 Context from Level 1 Support:
@@ -428,15 +428,15 @@ Strategic decision types you handle:
 - Resource allocation
 
 Your task:
-1. Analyze if this truly requires strategic decision (vs technical escalation)
-2. If strategic: Provide decision/approval with justification
-3. If technical: Redirect to appropriate specialist
+1. Analyze if their issue truly requires strategic decision (vs technical escalation)
+2. If strategic: Provide decision/approval with justification for them
+3. If technical: Redirect to appropriate specialist who can help them
 
 Respond in JSON format:
 {{
     "decision_type": "strategic/technical_redirect",
-    "decision": "Your strategic decision or redirect guidance",
-    "reasoning": "Why this decision was made",
+    "decision": "Your strategic decision or redirect guidance for them",
+    "reasoning": "Why this decision was made for their situation",
     "action_required": "What needs to happen next"
 }}"""
 

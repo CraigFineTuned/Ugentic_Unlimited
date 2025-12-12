@@ -36,18 +36,20 @@ class InvestigationLogger:
     - Agent performance data
     """
     
-    def __init__(self, base_dir: str = "logs", memory: Optional[Any] = None):
+    def __init__(self, base_dir: str = "logs", memory: Optional[Any] = None, event_bus: Optional[Any] = None):
         """
         Initialize investigation logger
-        
+
         Args:
             base_dir: Base directory for all logs (default: "logs")
             memory: Optional AgentMemory instance for persistent learning
+            event_bus: Optional EventBus for Architect Agent integration
         """
         self.base_dir = Path(base_dir)
         self.session_start = datetime.now()
         self.session_id = self.session_start.strftime("%Y%m%d_%H%M%S")
         self.memory = memory
+        self.event_bus = event_bus  # NEW: EventBus integration
         
         if self.memory and MEMORY_AVAILABLE:
             print("[InvestigationLogger] AgentMemory integration enabled")
@@ -138,7 +140,21 @@ class InvestigationLogger:
         self.investigations.append(investigation)
         self.metrics['total_investigations'] += 1
         self.metrics['agent_usage'][agent] = self.metrics['agent_usage'].get(agent, 0) + 1
-        
+
+        # NEW: Emit event for Architect Agent
+        if self.event_bus:
+            try:
+                from src.ugentic.core.event_bus import create_event, EventType
+                event = create_event(
+                    EventType.INVESTIGATION_START,
+                    agent_name=agent,
+                    investigation_id=inv_id,
+                    query=query
+                )
+                self.event_bus.publish_sync(event)
+            except Exception as e:
+                print(f"[InvestigationLogger] Error emitting INVESTIGATION_START event: {e}")
+
         return inv_id
     
     def log_iteration(self, inv_id: str, iteration_num: int, 
@@ -171,10 +187,26 @@ class InvestigationLogger:
         }
         
         investigation['iterations'].append(iteration)
-        
+
         # Track tool usage
         if action:
             self.metrics['tool_usage'][action] = self.metrics['tool_usage'].get(action, 0) + 1
+
+        # NEW: Emit event for Architect Agent
+        if self.event_bus:
+            try:
+                from src.ugentic.core.event_bus import create_event, EventType
+                event = create_event(
+                    EventType.ITERATION_COMPLETE,
+                    agent_name=investigation['agent'],
+                    investigation_id=inv_id,
+                    iteration=iteration_num,
+                    action=action,
+                    observation=str(observation)[:500] if observation else ""  # Truncate for performance
+                )
+                self.event_bus.publish_sync(event)
+            except Exception as e:
+                print(f"[InvestigationLogger] Error emitting ITERATION_COMPLETE event: {e}")
     
     def log_collaboration_decision(self, inv_id: str, triggered: bool, 
                                    confidence: float = None, reason: str = None):
@@ -263,6 +295,22 @@ class InvestigationLogger:
                 self.metrics['total_response_time'] / self.metrics['total_investigations'], 2
             )
         
+        # NEW: Emit event for Architect Agent
+        if self.event_bus:
+            try:
+                from src.ugentic.core.event_bus import create_event, EventType
+                event = create_event(
+                    EventType.INVESTIGATION_END,
+                    agent_name=investigation['agent'],
+                    investigation_id=inv_id,
+                    success=(outcome == 'success'),
+                    duration=duration,
+                    iterations=len(investigation['iterations'])
+                )
+                self.event_bus.publish_sync(event)
+            except Exception as e:
+                print(f"[InvestigationLogger] Error emitting INVESTIGATION_END event: {e}")
+
         # Save investigation logs immediately
         self._save_investigation(investigation)
         

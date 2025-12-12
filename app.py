@@ -230,7 +230,7 @@ def process_user_request(
         Investigation result
     """
     print(f"\n{'='*60}")
-    print(f"Processing: {user_input}")
+    print(f"{user_input}")
     print(f"{'='*60}\n")
 
     # Add RAG context if available
@@ -247,7 +247,7 @@ def process_user_request(
     }
 
     # STEP 1: IT Support (Level 1) attempts resolution
-    print("🎧 Level 1: IT Support handling request...")
+    print("🎧 IT Support: I'll help you with that...")
     it_support = agents.get('IT Support')
     result = it_support.investigate(user_input, context)
 
@@ -260,7 +260,7 @@ def process_user_request(
 
         if escalation.get('type') == 'technical':
             # Service Desk Manager routes to appropriate specialist
-            print("📋 Level 2: Service Desk Manager routing to specialist...")
+            print("📋 Service Desk Manager: Let me connect you with a specialist...")
             service_desk = agents.get('Service Desk Manager')
 
             # Get routing decision from Service Desk Manager
@@ -270,7 +270,7 @@ def process_user_request(
                 context=context
             )
 
-            print(f"   → Routing to: {specialist_name}\n")
+            print(f"   → Connecting you with: {specialist_name}\n")
 
             # Specialist investigates (ReAct + possible orchestration)
             specialist = agents.get(specialist_name)
@@ -280,7 +280,7 @@ def process_user_request(
                 # Check if multi-agent collaboration needed
                 if result.get('status') == 'NEEDS_COLLABORATION':
                     print(f"\n{'!'*20} MULTI-AGENT COLLABORATION {'!'*20}")
-                    print(f"Escalating to Infrastructure orchestrator...")
+                    print(f"Infrastructure: This needs multiple specialists working together...")
                     print(f"{'!'*58}\n")
 
                     orchestrator = agents.get('Infrastructure')
@@ -293,7 +293,7 @@ def process_user_request(
 
         elif escalation.get('type') == 'strategic':
             # Strategic decision needed - escalate to IT Manager
-            print("🎯 Level 3: IT Manager handling strategic decision...")
+            print("🎯 IT Manager: This requires a strategic decision...")
             it_manager = agents.get('IT Manager')
             if it_manager:
                 result = it_manager.handle_strategic_issue(user_input, result, context)
@@ -406,11 +406,60 @@ def run_demo(fast_mode: bool = False):
         
         # Embeddings
         embeddings = initialize_embeddings(config.embedding_model)
-        
-        # Investigation Logger
+
+        # NEW: Architect Agent - Event Bus & Living Documentation System
+        print("✓ Initializing Architect Agent (Event Bus & Obsidian Vault)")
+        try:
+            from src.ugentic.core.event_bus import EventBus
+            from src.ugentic.core.architect_agent import ArchitectAgent
+            import asyncio
+            import threading
+
+            event_bus = EventBus()
+            vault_path = os.path.join(os.path.dirname(__file__), "vault")
+            architect_agent = ArchitectAgent(
+                event_bus=event_bus,
+                obsidian_vault_path=vault_path
+            )
+
+            # Start background event processing in separate thread
+            def run_event_loop():
+                """Run asyncio event loop in background thread"""
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+
+                # Schedule tasks
+                loop.create_task(event_bus.start_processing())
+                loop.create_task(architect_agent.monitor())
+
+                # Run event loop forever
+                try:
+                    loop.run_forever()
+                except Exception as e:
+                    print(f"Event loop error: {e}")
+                finally:
+                    loop.close()
+
+            # Start event loop thread
+            event_thread = threading.Thread(target=run_event_loop, daemon=True, name="ArchitectEventLoop")
+            event_thread.start()
+
+            print(f"  Obsidian Vault: {vault_path}")
+            print(f"  Real-time monitoring: ENABLED")
+            print(f"  Living documentation: ACTIVE\n")
+        except Exception as e:
+            print(f"⚠ Warning: Architect Agent initialization failed: {e}")
+            print(f"  Continuing without Architect Agent\n")
+            event_bus = None
+
+        # Investigation Logger (now with event_bus integration)
         print("✓ Initializing Investigation Logger")
-        logger = InvestigationLogger(base_dir=config.logs_dir)
-        print(f"  Path: {config.logs_dir}\n")
+        logger = InvestigationLogger(base_dir=config.logs_dir, event_bus=event_bus)
+        print(f"  Path: {config.logs_dir}")
+        if event_bus:
+            print(f"  Architect Agent: CONNECTED\n")
+        else:
+            print(f"  Architect Agent: DISABLED\n")
         
         # Memory System
         memory = initialize_memory_system(embeddings)

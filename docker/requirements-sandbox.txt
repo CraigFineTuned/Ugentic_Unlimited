@@ -1,0 +1,14 @@
+# Minimal dependencies for sandbox execution
+# Only include what tools actually need
+
+# System diagnostics
+psutil==5.9.8
+
+# HTTP requests (for API tools)
+requests==2.31.0
+
+# JSON handling (stdlib, but explicit)
+# json - included in Python stdlib
+
+# Date/time handling (stdlib)
+# datetime - included in Python stdlib

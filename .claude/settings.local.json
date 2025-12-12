@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone:*)",
+      "WebFetch(domain:www.anthropic.com)",
+      "Bash(find:*)",
+      "Bash(wc:*)",
+      "Bash(pip install:*)",
+      "Bash(where pip:*)",
+      "Bash(pip --version:*)",
+      "Bash(python -m pip install:*)",
+      "Bash(.\\.venv\\Scripts\\python.exe:*)",
+      "Bash(dir \"C:\\Users\\craig\\Desktop\\MainProjects\\Ugentic_Unlimited\\vault\\activity-logs\\daily\")",
+      "Bash(dir:*)",
+      "Bash(cmd /c \"dir /s \"\"c:\\Users\\craig\\Desktop\\MainProjects\\Ugentic_Unlimited\\vault\"\"\")",
+      "Bash(powershell -Command \"if (Test-Path ''c:\\Users\\craig\\Desktop\\MainProjects\\Ugentic_Unlimited\\vault'') { Get-ChildItem -Path ''c:\\Users\\craig\\Desktop\\MainProjects\\Ugentic_Unlimited\\vault'' -Recurse | Select-Object FullName, PSIsContainer | Sort-Object FullName } else { Write-Host ''Vault directory does not exist'' }\")",
+      "Bash(powershell -Command:*)",
+      "Bash(cmd /c \"cd /d c:\\Users\\craig\\Desktop\\MainProjects\\Ugentic_Unlimited\\vault && tree /f\")",
+      "Bash(python:*)",
+      "Bash(cat:*)",
+      "Bash(docker:*)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(.venv/Scripts/pip install:*)",
+      "Bash(.venvScriptspython.exe -c \"\nimport sys\nsys.path.insert(0, ''src'')\nfrom ugentic.tools.code_execution_tool import CodeExecutionTool\n\n# Initialize\nprint(''=== Testing CodeExecutionTool ==='')\ntool = CodeExecutionTool(auto_build=False)\n\n# Test 1: List domains\nprint(''\\n1. List domains:'')\ndomains = tool.list_domains()\nprint(f''   Domains: {domains[\"\"domains\"\"]}'')\nprint(f''   Total tools: {domains[\"\"total_tools\"\"]}'')\n\n# Test 2: Search tools\nprint(''\\n2. Search for disk tools:'')\nresults = tool.search_tools(''disk space'')\nif results[''success'']:\n    for t in results.get(''tools'', []):\n        print(f''   - {t[\"\"name\"\"]} ({t[\"\"domain\"\"]})'')\n\n# Test 3: Validate code\nprint(''\\n3. Validate safe code:'')\nsafe_code = ''result = 1 + 1\\nprint(result)''\nvalid = tool.validate_code(safe_code)\nprint(f''   Valid: {valid[\"\"valid\"\"]}'')\n\n# Test 4: Validate dangerous code\nprint(''\\n4. Validate dangerous code:'')\ndangerous_code = ''import os\\nos.system(\"\"rm -rf /\"\")''\ninvalid = tool.validate_code(dangerous_code)\nprint(f''   Valid: {invalid[\"\"valid\"\"]}'')\nprint(f''   Error: {invalid.get(\"\"error\"\", \"\"none\"\")}'')\n\nprint(''\\n=== All validation tests passed! ==='')\n\")",
+      "Bash(cmd /c:*)",
+      "Bash(.venvScriptspython.exe test_code_execution.py)",
+      "Bash(.venvScriptspython.exe -c \"\nimport sys\nsys.path.insert(0, ''src'')\n\n# Mock LLM\nclass MockLLM:\n    def __call__(self, prompt):\n        return ''Mock response''\n    def invoke(self, prompt):\n        return type(''Response'', (), {''content'': ''Mock response''})()\n\nprint(''Testing all agent imports and initialization...\\n'')\n\n# Test IT Support (baseline)\nprint(''1. IT Support Agent:'')\nfrom ugentic.agents.react_agents.itsupport_agent_react import ITSupportAgentReAct\nagent = ITSupportAgentReAct(llm=MockLLM())\ncode_tools = [''search_tools'', ''execute_code'', ''list_tool_domains'', ''validate_code'']\nregistered = [t for t in code_tools if t in agent.tools.tools]\nprint(f''   Tools: {agent.tools.count()}'')\nprint(f''   Code execution tools: {len(registered)}/4'')\n\n# Test Network Support\nprint(''\\n2. Network Support Agent:'')\nfrom ugentic.agents.react_agents.network_agent_react import NetworkSupportAgentReAct\nagent = NetworkSupportAgentReAct(llm=MockLLM())\nregistered = [t for t in code_tools if t in agent.tools.tools]\nprint(f''   Tools: {agent.tools.count()}'')\nprint(f''   Code execution tools: {len(registered)}/4'')\n\n# Test Infrastructure\nprint(''\\n3. Infrastructure Agent:'')\nfrom ugentic.agents.react_agents.infrastructure_agent_react import InfrastructureAgentReAct\nagent = InfrastructureAgentReAct(llm=MockLLM(), orchestrator=False)\nregistered = [t for t in code_tools if t in agent.tools.tools]\nprint(f''   Tools: {agent.tools.count()}'')\nprint(f''   Code execution tools: {len(registered)}/4'')\n\n# Test App Support\nprint(''\\n4. App Support Agent:'')\nfrom ugentic.agents.react_agents.app_support_agent_react import AppSupportAgentReAct\nagent = AppSupportAgentReAct(llm=MockLLM())\nregistered = [t for t in code_tools if t in agent.tools.tools]\nprint(f''   Tools: {agent.tools.count()}'')\nprint(f''   Code execution tools: {len(registered)}/4'')\n\nprint(''\\n✅ All agents initialized successfully with code execution tools!'')\n\")",
+      "Bash(\".venv\\Scripts\\python.exe\":*)",
+      "Bash(\".venv\\Scripts\\python.exe\" test_all_agents_code_execution.py)",
+      "Bash(\".venv\\Scripts\\python.exe\" test_agent_code_execution.py)",
+      "Bash(gh auth status:*)",
+      "Bash(powershell -Command \"gh auth status\")",
+      "Bash(where:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

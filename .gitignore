@@ -52,3 +52,18 @@ acli.exe
 
 # Gemini Agent
 .gemini/
+
+# Obsidian (user-specific vault settings)
+.obsidian/
+
+# Activity logs (runtime generated)
+activity-logs/
+
+# Vault (user-specific knowledge)
+vault/
+
+# Claude settings (user-specific)
+.claude/settings.json
+
+# Test output
+nul

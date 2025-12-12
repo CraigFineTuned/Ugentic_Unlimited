@@ -439,13 +439,15 @@ TOOL CONSTRAINTS (Session 23 - Tool Diversity Fix):
 - CRITICAL: Tool repetition causes investigation failure!
 """
         
-        prompt = f"""You are {self.agent_name}, investigating this problem:
-Problem: {problem_report}
+        prompt = f"""You are {self.agent_name}, helping someone who says:
+"{problem_report}"
+
+This is THEIR issue. They came to you for help. Investigate on their behalf.
 
 Context Information: {json.dumps(context, indent=2)}
 {context_hints}
 {diagnostic_tree_text}
-Investigation History:
+What you've discovered so far:
 {self._format_history()}
 {constraint_text}
 
@@ -455,15 +457,15 @@ Available Tools:
 STRATEGIC INVESTIGATION:
 1. What have I discovered so far from recent findings?
 2. What angles remain unexplored? (permissions? status? config? network?)
-3. What is my current hypothesis?
-4. What DIFFERENT tool would provide NEW information?
+3. What is my current hypothesis about their issue?
+4. What DIFFERENT tool would provide NEW information to help them?
 5. Why is this tool different from recent ones?
 
 MANDATORY: Respond in JSON with this EXACT structure:
 {{
-    "reasoning": "Your strategic reasoning",
+    "reasoning": "Your strategic reasoning about their issue",
     "why_this_tool": "Why this tool is different from recent ones",
-    "current_hypothesis": "Your working hypothesis",
+    "current_hypothesis": "Your working hypothesis about what they're experiencing",
     "next_action": {{
         "tool_name": "tool_name_here (NOT from the DO NOT USE list!)",
         "parameters": {{"param": "value_from_context"}},
@@ -579,14 +581,16 @@ MANDATORY: Respond in JSON with this EXACT structure:
     
     def _generate_reflection(self, thought: Dict, observation: Dict) -> Dict[str, Any]:
         """LLM reflects on observation vs expectation - WITH RETRY LOGIC (Session 25)"""
-        prompt = f"""You are {self.agent_name}. Analyze this:
+        prompt = f"""You are {self.agent_name}. Analyze what you just discovered:
 
-Expected: {thought.get('next_action', {}).get('expectation', 'Unknown')}
-Observed: {json.dumps(observation, indent=2)}
+Expected to find: {thought.get('next_action', {}).get('expectation', 'Unknown')}
+Actually found: {json.dumps(observation, indent=2)}
+
+Reflect on what this tells you about their issue:
 
 Respond in JSON:
 {{
-    "interpretation": "What this means",
+    "interpretation": "What this means for their situation",
     "hypothesis_confirmed": true/false,
     "hypothesis_refuted": true/false,
     "root_cause_found": true/false,
@@ -860,31 +864,33 @@ Respond in JSON:
         observations_text = "\n".join(recent_observations) if recent_observations else "No observations"
         
         # Create LLM synthesis prompt
-        prompt = f"""You are {self.agent_name}, completing an IT support investigation.
+        prompt = f"""You are {self.agent_name}, wrapping up your investigation. Someone came to you saying:
+"{objective}"
 
-PROBLEM:
-{objective}
-
-INVESTIGATION CONDUCTED:
+You investigated their issue:
 {steps_text}
 
-TOOLS USED:
+Tools you used:
 {tools_used}
 
-KEY OBSERVATIONS:
+What you discovered:
 {observations_text}
 
-Based on this investigation, provide a professional summary with:
-1. ROOT CAUSE: A clear, specific explanation of what caused the problem (be technical and precise)
-2. SOLUTION: Step-by-step instructions to resolve the issue (be actionable and detailed)
+Now provide a clear, conversational response addressing them directly:
+1. ROOT CAUSE: Explain what's happening with their system (be specific and technical, but speak TO them)
+2. SOLUTION: Tell them exactly what to do to fix it (be actionable and clear)
 
 Respond in JSON format:
 {{
-    "root_cause": "Detailed technical explanation of the root cause",
-    "solution": "Step-by-step solution with specific actions"
+    "root_cause": "What's happening with their system (address them directly - use 'your', 'you're')",
+    "solution": "Step-by-step instructions for them (use 'you should', 'your system needs')"
 }}
 
-IMPORTANT: Be specific and reference actual findings from the investigation. Do NOT use generic phrases."""
+IMPORTANT:
+- Address them directly (use "your system", "you're experiencing", not "the system", "the user")
+- Be specific and reference actual findings from your investigation
+- Speak naturally, as if explaining face-to-face
+- Do NOT use generic phrases"""
         
         try:
             response = self.llm.invoke(prompt)

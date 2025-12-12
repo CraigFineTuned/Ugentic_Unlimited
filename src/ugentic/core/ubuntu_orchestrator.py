@@ -187,21 +187,21 @@ class UbuntuOrchestrator:
         """
         history_summary = self._summarize_history(history)
         
-        prompt = f"""You are coordinating a multi-agent Ubuntu collaboration.
+        prompt = f"""You are coordinating a multi-agent Ubuntu collaboration to help someone.
 
-Issue: {issue}
+Their issue: {issue}
 Lead Agent: {lead_agent}
-Lead Agent's Investigation So Far: {history_summary}
+What {lead_agent} has discovered: {history_summary}
 
-Available Agents:
+Available Specialists:
 {self._format_available_agents()}
 
-This is a complex multi-domain issue requiring collective expertise.
+Their issue is complex and spans multiple domains. You need collective expertise to help them properly.
 
 Create a coordination plan:
-1. Which agents should investigate (besides lead)?
-2. What should each agent investigate?
-3. In what order (sequential execution)?
+1. Which other specialists should help (besides {lead_agent})?
+2. What should each specialist investigate about their situation?
+3. In what order should they investigate?
 
 Respond in JSON format:
 {{
@@ -210,15 +210,15 @@ Respond in JSON format:
     "execution_order": ["agent1", "agent2"],
     "agent_tasks": {{
         "agent1": {{
-            "focus": "What this agent should check",
+            "focus": "What aspect of their issue this specialist should check",
             "questions": ["Specific question 1", "Specific question 2"]
         }},
         "agent2": {{
-            "focus": "What this agent should check",
+            "focus": "What aspect of their issue this specialist should check",
             "questions": ["Specific question 1", "Specific question 2"]
         }}
     }},
-    "coordination_rationale": "Why these agents in this order"
+    "coordination_rationale": "Why these specialists in this order will help them best"
 }}"""
 
         try:
@@ -297,27 +297,26 @@ Respond in JSON format:
                 result = finding.get('investigation_result', {})
                 findings_summary.append(f"{agent_name}: {result.get('root_cause', 'Investigated domain')}")
         
-        prompt = f"""You are synthesizing a Ubuntu collaboration.
+        prompt = f"""You are synthesizing a Ubuntu collaboration. Someone came with this issue:
+"{issue}"
 
-Issue: {issue}
-
-Collective Findings:
+Multiple specialists investigated their situation:
 {chr(10).join(findings_summary)}
 
-Based on collective investigation:
-1. What is the ROOT CAUSE (considering all findings)?
-2. What is the SOLUTION (that addresses all aspects)?
-3. How did UBUNTU COLLABORATION help?
+Now synthesize for them:
+1. What's the ROOT CAUSE of what they're experiencing (considering all findings)?
+2. What should THEY DO to resolve it (comprehensive solution)?
+3. How did having multiple specialists help their situation?
 
 Respond in JSON format:
 {{
-    "root_cause": "The actual root cause based on collective findings",
-    "solution": "Comprehensive solution addressing all aspects",
+    "root_cause": "What's actually causing their issue (address them directly - use 'your', 'you're')",
+    "solution": "What they should do to fix it (use 'you should', 'your system needs')",
     "how_each_contributed": {{
-        "agent_name": "Their specific contribution"
+        "agent_name": "How this specialist helped understand their situation"
     }},
-    "ubuntu_value": "How collective approach improved the solution",
-    "key_insight": "What we learned together that no single agent would have found"
+    "ubuntu_value": "How the collective approach helped them better than a single agent could",
+    "key_insight": "What we discovered together about their issue that no single specialist would have found"
 }}"""
 
         try:

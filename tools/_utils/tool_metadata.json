@@ -1,0 +1,369 @@
+{
+  "infrastructure": {
+    "check_server_metrics": {
+      "description": "Checks actual server CPU, memory, disk usage. Returns real-time performance data with status classification.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["server", "metrics", "cpu", "memory", "performance", "monitoring"],
+      "category": "monitoring",
+      "example": "check_server_metrics('prod-web-01')"
+    },
+    "check_server_logs": {
+      "description": "Reads server error logs for specified timeframe. Returns error summaries and classifications.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false},
+        "hours": {"type": "int", "default": 1, "required": false}
+      },
+      "tags": ["server", "logs", "errors", "monitoring"],
+      "category": "diagnostics",
+      "example": "check_server_logs('server01', hours=24)"
+    },
+    "check_service_status": {
+      "description": "Checks if specific service is running. Returns service state and uptime.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false},
+        "service_name": {"type": "str", "default": "unknown", "required": true}
+      },
+      "tags": ["service", "status", "uptime", "running"],
+      "category": "monitoring",
+      "example": "check_service_status('server01', 'nginx')"
+    },
+    "check_disk_space": {
+      "description": "Checks disk space on all mounted drives. Returns usage percentages and critical alerts.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["disk", "storage", "space", "filesystem"],
+      "category": "diagnostics",
+      "example": "check_disk_space('localhost')"
+    },
+    "check_process_list": {
+      "description": "Gets list of running processes sorted by resource usage.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false},
+        "top_n": {"type": "int", "default": 10, "required": false}
+      },
+      "tags": ["process", "cpu", "memory", "running"],
+      "category": "diagnostics",
+      "example": "check_process_list('server01', top_n=20)"
+    },
+    "measure_server_response_time": {
+      "description": "Measures server response time for basic operations.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["response", "time", "performance", "latency"],
+      "category": "performance",
+      "example": "measure_server_response_time('web-server')"
+    },
+    "get_system_uptime": {
+      "description": "Gets system uptime since last boot.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["uptime", "boot", "availability"],
+      "category": "monitoring",
+      "example": "get_system_uptime('server01')"
+    },
+    "check_backup_status": {
+      "description": "Checks backup status and last backup time.",
+      "parameters": {
+        "server_name": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["backup", "recovery", "status"],
+      "category": "maintenance",
+      "example": "check_backup_status('db-server')"
+    }
+  },
+  "network": {
+    "check_network_bandwidth": {
+      "description": "Measures actual network bandwidth and latency.",
+      "parameters": {
+        "interface": {"type": "str", "default": "eth0", "required": false}
+      },
+      "tags": ["bandwidth", "network", "speed", "throughput"],
+      "category": "performance",
+      "example": "check_network_bandwidth('eth0')"
+    },
+    "ping_test": {
+      "description": "Tests connectivity to host with ping. Measures latency and packet loss.",
+      "parameters": {
+        "host": {"type": "str", "required": true},
+        "count": {"type": "int", "default": 10, "required": false}
+      },
+      "tags": ["ping", "connectivity", "latency", "network"],
+      "category": "diagnostics",
+      "example": "ping_test('google.com', count=5)"
+    },
+    "check_dns_resolution": {
+      "description": "Tests DNS resolution for a domain.",
+      "parameters": {
+        "domain": {"type": "str", "default": "google.com", "required": false}
+      },
+      "tags": ["dns", "resolution", "domain", "network"],
+      "category": "diagnostics",
+      "example": "check_dns_resolution('company.com')"
+    },
+    "traceroute": {
+      "description": "Traces network path to destination. Identifies slow hops.",
+      "parameters": {
+        "destination": {"type": "str", "required": true},
+        "max_hops": {"type": "int", "default": 15, "required": false}
+      },
+      "tags": ["traceroute", "path", "hops", "network"],
+      "category": "diagnostics",
+      "example": "traceroute('8.8.8.8')"
+    },
+    "measure_network_latency": {
+      "description": "Measures network latency between source and destination.",
+      "parameters": {
+        "source": {"type": "str", "default": "localhost", "required": false},
+        "destination": {"type": "str", "default": "8.8.8.8", "required": false}
+      },
+      "tags": ["latency", "network", "delay"],
+      "category": "performance",
+      "example": "measure_network_latency('localhost', '192.168.1.1')"
+    },
+    "check_firewall_rules": {
+      "description": "Gets firewall configuration and blocked ports.",
+      "parameters": {
+        "host": {"type": "str", "default": "localhost", "required": false}
+      },
+      "tags": ["firewall", "security", "ports", "rules"],
+      "category": "security",
+      "example": "check_firewall_rules('server01')"
+    },
+    "get_network_utilization": {
+      "description": "Gets current network utilization and statistics.",
+      "parameters": {
+        "interface": {"type": "str", "default": "eth0", "required": false}
+      },
+      "tags": ["utilization", "network", "traffic", "statistics"],
+      "category": "monitoring",
+      "example": "get_network_utilization('eth0')"
+    }
+  },
+  "application": {
+    "query_app_logs": {
+      "description": "Gets application logs for specific user/timeframe.",
+      "parameters": {
+        "app_name": {"type": "str", "required": true},
+        "user_id": {"type": "str", "default": null, "required": false},
+        "hours": {"type": "int", "default": 1, "required": false}
+      },
+      "tags": ["logs", "application", "errors", "debugging"],
+      "category": "diagnostics",
+      "example": "query_app_logs('webapp', user_id='john.smith', hours=24)"
+    },
+    "check_app_response_time": {
+      "description": "Measures application response time for operations.",
+      "parameters": {
+        "app_name": {"type": "str", "required": true},
+        "test_operation": {"type": "str", "default": "login", "required": false}
+      },
+      "tags": ["response", "performance", "application", "latency"],
+      "category": "performance",
+      "example": "check_app_response_time('webapp', 'login')"
+    },
+    "get_user_session_data": {
+      "description": "Gets active session information for user.",
+      "parameters": {
+        "user_id": {"type": "str", "required": true},
+        "app_name": {"type": "str", "default": null, "required": false}
+      },
+      "tags": ["session", "user", "login", "activity"],
+      "category": "monitoring",
+      "example": "get_user_session_data('john.smith', 'webapp')"
+    },
+    "check_app_availability": {
+      "description": "Checks if application is available and responding.",
+      "parameters": {
+        "app_name": {"type": "str", "required": true}
+      },
+      "tags": ["availability", "uptime", "application", "health"],
+      "category": "monitoring",
+      "example": "check_app_availability('webapp')"
+    },
+    "get_app_error_rate": {
+      "description": "Gets application error rate over timeframe.",
+      "parameters": {
+        "app_name": {"type": "str", "required": true},
+        "hours": {"type": "int", "default": 24, "required": false}
+      },
+      "tags": ["errors", "rate", "application", "health"],
+      "category": "monitoring",
+      "example": "get_app_error_rate('webapp', hours=24)"
+    },
+    "check_app_database_performance": {
+      "description": "Checks database performance for application.",
+      "parameters": {
+        "app_name": {"type": "str", "required": true}
+      },
+      "tags": ["database", "performance", "queries", "connections"],
+      "category": "performance",
+      "example": "check_app_database_performance('webapp')"
+    },
+    "check_client_metrics": {
+      "description": "Gets metrics from user's client machine.",
+      "parameters": {
+        "user_id": {"type": "str", "required": true}
+      },
+      "tags": ["client", "metrics", "user", "machine"],
+      "category": "diagnostics",
+      "example": "check_client_metrics('john.smith')"
+    }
+  },
+  "support": {
+    "get_user_profile": {
+      "description": "Gets user profile information including account status.",
+      "parameters": {
+        "username": {"type": "str", "required": true}
+      },
+      "tags": ["user", "profile", "account", "identity"],
+      "category": "user_management",
+      "example": "get_user_profile('john.smith')"
+    },
+    "check_user_permissions": {
+      "description": "Checks user permissions for a specific resource.",
+      "parameters": {
+        "username": {"type": "str", "required": true},
+        "resource": {"type": "str", "required": true}
+      },
+      "tags": ["permissions", "access", "user", "authorization"],
+      "category": "security",
+      "example": "check_user_permissions('john.smith', 'shared_drive')"
+    },
+    "reset_user_password": {
+      "description": "Resets user password and generates temporary password.",
+      "parameters": {
+        "username": {"type": "str", "required": true}
+      },
+      "tags": ["password", "reset", "user", "authentication"],
+      "category": "user_management",
+      "example": "reset_user_password('john.smith')"
+    },
+    "unlock_user_account": {
+      "description": "Unlocks user account after lockout.",
+      "parameters": {
+        "username": {"type": "str", "required": true}
+      },
+      "tags": ["unlock", "account", "lockout", "user"],
+      "category": "user_management",
+      "example": "unlock_user_account('john.smith')"
+    },
+    "check_printer_status": {
+      "description": "Checks printer status, paper, and toner levels.",
+      "parameters": {
+        "printer_name": {"type": "str", "required": true}
+      },
+      "tags": ["printer", "status", "paper", "toner"],
+      "category": "hardware",
+      "example": "check_printer_status('Building_A_Printer_1')"
+    },
+    "verify_email_config": {
+      "description": "Verifies email configuration for user.",
+      "parameters": {
+        "username": {"type": "str", "required": true}
+      },
+      "tags": ["email", "configuration", "user", "outlook"],
+      "category": "diagnostics",
+      "example": "verify_email_config('john.smith')"
+    },
+    "test_remote_access": {
+      "description": "Tests remote access (VPN) for user.",
+      "parameters": {
+        "username": {"type": "str", "required": true}
+      },
+      "tags": ["vpn", "remote", "access", "connection"],
+      "category": "network",
+      "example": "test_remote_access('john.smith')"
+    },
+    "check_software_installation": {
+      "description": "Checks if software is installed on user's machine.",
+      "parameters": {
+        "username": {"type": "str", "required": true},
+        "software_name": {"type": "str", "required": true}
+      },
+      "tags": ["software", "installation", "license", "version"],
+      "category": "software",
+      "example": "check_software_installation('john.smith', 'Microsoft Office')"
+    },
+    "get_recent_tickets": {
+      "description": "Gets recent support tickets for user or all users.",
+      "parameters": {
+        "username": {"type": "str", "default": null, "required": false}
+      },
+      "tags": ["tickets", "support", "history", "issues"],
+      "category": "ticketing",
+      "example": "get_recent_tickets('john.smith')"
+    },
+    "ask_questions": {
+      "description": "Asks questions to gather additional information. Uses RAG for knowledge retrieval.",
+      "parameters": {
+        "questions": {"type": "list", "required": true},
+        "username": {"type": "str", "default": "", "required": false}
+      },
+      "tags": ["questions", "information", "rag", "knowledge"],
+      "category": "communication",
+      "example": "ask_questions(['What error message do you see?'], 'john.smith')"
+    }
+  },
+  "manager": {
+    "get_technician_workload": {
+      "description": "Gets current workload for all technicians.",
+      "parameters": {},
+      "tags": ["workload", "technician", "team", "capacity"],
+      "category": "team_management",
+      "example": "get_technician_workload()"
+    },
+    "get_team_availability": {
+      "description": "Gets team availability status.",
+      "parameters": {},
+      "tags": ["availability", "team", "schedule", "coverage"],
+      "category": "team_management",
+      "example": "get_team_availability()"
+    },
+    "check_skill_match": {
+      "description": "Checks which technician is best suited for issue type.",
+      "parameters": {
+        "issue_type": {"type": "str", "required": true}
+      },
+      "tags": ["skills", "matching", "assignment", "routing"],
+      "category": "team_management",
+      "example": "check_skill_match('network')"
+    },
+    "get_open_tickets": {
+      "description": "Gets all open tickets in the queue.",
+      "parameters": {},
+      "tags": ["tickets", "queue", "open", "backlog"],
+      "category": "ticketing",
+      "example": "get_open_tickets()"
+    },
+    "get_sla_status": {
+      "description": "Gets SLA status for specific ticket.",
+      "parameters": {
+        "ticket_id": {"type": "str", "required": true}
+      },
+      "tags": ["sla", "status", "compliance", "deadline"],
+      "category": "ticketing",
+      "example": "get_sla_status('TKT-1234')"
+    },
+    "get_escalation_history": {
+      "description": "Gets recent escalation history.",
+      "parameters": {},
+      "tags": ["escalation", "history", "routing", "trends"],
+      "category": "analytics",
+      "example": "get_escalation_history()"
+    },
+    "search_knowledge_base": {
+      "description": "Searches knowledge base for solutions.",
+      "parameters": {
+        "query": {"type": "str", "required": true}
+      },
+      "tags": ["knowledge", "search", "solutions", "articles"],
+      "category": "knowledge_management",
+      "example": "search_knowledge_base('password reset procedure')"
+    }
+  }
+}

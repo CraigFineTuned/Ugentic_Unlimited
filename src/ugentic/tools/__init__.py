@@ -57,6 +57,15 @@ from .manager_tools import (
     search_knowledge_base
 )
 
+# Code Execution Tools (Phase 2 - Code Execution Migration)
+from .code_execution_tool import (
+    search_tools,
+    execute_code,
+    list_tool_domains,
+    validate_code,
+    get_tool_info
+)
+
 __all__ = [
     # Infrastructure
     'check_server_metrics',
@@ -102,4 +111,10 @@ __all__ = [
     'get_sla_status',
     'get_escalation_history',
     'search_knowledge_base',
+    # Code Execution (Phase 2)
+    'search_tools',
+    'execute_code',
+    'list_tool_domains',
+    'validate_code',
+    'get_tool_info',
 ]
